@@ -1,0 +1,78 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-create-countries
+      author: student
+      changes:
+        - createTable:
+            tableName: countries
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+        - insert:
+            tableName: countries
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: name, value: "США"}
+        - insert:
+            tableName: countries
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: name, value: "Велика Британія"}
+        - insert:
+            tableName: countries
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: name, value: "Франція"}
+        - insert:
+            tableName: countries
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: name, value: "Німеччина"}
+        - insert:
+            tableName: countries
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: name, value: "Японія"}
+        - sql:
+            sql: "ALTER TABLE countries ALTER COLUMN id RESTART WITH 6"
+        - addColumn:
+            tableName: movies
+            columns:
+              - column:
+                  name: country_id
+                  type: bigint
+        - addForeignKeyConstraint:
+            baseTableName: movies
+            baseColumnNames: country_id
+            referencedTableName: countries
+            referencedColumnNames: id
+            constraintName: fk_movies_country
+        - createIndex:
+            tableName: movies
+            indexName: idx_movies_country_id
+            columns:
+              - column:
+                  name: country_id
+        - sql:
+            sql: "UPDATE movies SET country_id = ((id - 1) % 5) + 1"
+
+  - changeSet:
+      id: 006-refresh-top-rated-view
+      author: student
+      changes:
+        - dropView:
+            viewName: movies_top_rated
+        - createView:
+            viewName: movies_top_rated
+            selectQuery: "SELECT id, title, director, year, genre, rating, poster_url, country_id FROM movies WHERE rating >= 8.5"

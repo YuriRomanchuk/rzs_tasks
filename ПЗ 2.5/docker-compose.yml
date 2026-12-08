@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: amazonua-pz25-postgres
+    environment:
+      POSTGRES_DB: amazonua_pz25
+      POSTGRES_USER: amazonua
+      POSTGRES_PASSWORD: amazonua
+    ports:
+      - "5437:5432"
+    volumes:
+      - amazonua-pz25-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U amazonua -d amazonua_pz25"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  mongo:
+    image: mongo:7
+    container_name: amazonua-pz25-mongo
+    ports:
+      - "27019:27017"
+    volumes:
+      - amazonua-pz25-mongodata:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  amazonua-pz25-pgdata:
+  amazonua-pz25-mongodata:

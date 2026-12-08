@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: amazonua-gz31
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5439/amazonua_gz31}
+    username: ${SPRING_DATASOURCE_USERNAME:amazonua}
+    password: ${SPRING_DATASOURCE_PASSWORD:amazonua}
+    driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  data:
+    mongodb:
+      uri: ${SPRING_DATA_MONGODB_URI:mongodb://localhost:27021/amazonua_gz31}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+server:
+  port: 8080
+
+amazonua:
+  opensearch:
+    enabled: ${AMAZONUA_OPENSEARCH_ENABLED:true}
+    host: ${AMAZONUA_OPENSEARCH_HOST:localhost}
+    port: ${AMAZONUA_OPENSEARCH_PORT:9200}
+    scheme: ${AMAZONUA_OPENSEARCH_SCHEME:http}

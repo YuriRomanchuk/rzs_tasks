@@ -1,0 +1,35 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-movies
+      author: student
+      changes:
+        - createTable:
+            tableName: movies
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: director
+                  type: varchar(255)
+              - column:
+                  name: year
+                  type: integer
+              - column:
+                  name: genre
+                  type: varchar(255)
+              - column:
+                  name: rating
+                  type: numeric(19, 2)
+              - column:
+                  name: poster_url
+                  type: varchar(255)

@@ -1,0 +1,24 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-top-rated-view
+      author: student
+      changes:
+        - createView:
+            viewName: movies_top_rated
+            replaceIfExists: true
+            selectQuery: "SELECT id, title, director, year, genre, rating, poster_url FROM movies WHERE rating >= 8.5"
+
+  - changeSet:
+      id: 004-create-count-function
+      author: student
+      changes:
+        - createProcedure:
+            dbms: postgresql
+            procedureName: count_movies_by_genre
+            procedureBody: |
+              CREATE OR REPLACE FUNCTION count_movies_by_genre(genre_param text)
+              RETURNS bigint
+              LANGUAGE sql
+              AS $$
+                SELECT count(*) FROM movies WHERE lower(genre) = lower(genre_param);
+              $$;

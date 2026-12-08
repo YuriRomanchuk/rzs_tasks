@@ -1,0 +1,96 @@
+package com.ua.amazonua.domain;
+
+import java.math.BigDecimal;
+
+/**
+ * Доменна модель фільму (фільмотека).
+ *
+ * ШАР: domain. Навмисно БЕЗ Spring-анотацій і без залежностей на фреймворк —
+ * це серце застосунку, яке не має знати ні про web, ні про спосіб зберігання.
+ * Такий поділ дає DIP: верхні шари залежать від домену, а не навпаки.
+ */
+public class Movie {
+
+    private Long id;
+    private String title;
+    private String director;
+    private Integer year;
+
+    /** Жанр фільму (для фільтра в переліку). */
+    private String genre;
+
+    private BigDecimal rating;
+
+    /** Посилання на постер фільму. */
+    private String posterUrl;
+
+    public Movie() {
+    }
+
+    public Movie(Long id, String title, String director, Integer year,
+                 String genre, BigDecimal rating, String posterUrl) {
+        this.id = id;
+        this.title = title;
+        this.director = director;
+        this.year = year;
+        this.genre = genre;
+        this.rating = rating;
+        this.posterUrl = posterUrl;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDirector() {
+        return director;
+    }
+
+    public void setDirector(String director) {
+        this.director = director;
+    }
+
+    public Integer getYear() {
+        return year;
+    }
+
+    public void setYear(Integer year) {
+        this.year = year;
+    }
+
+    public String getGenre() {
+        return genre;
+    }
+
+    public void setGenre(String genre) {
+        this.genre = genre;
+    }
+
+    public BigDecimal getRating() {
+        return rating;
+    }
+
+    public void setRating(BigDecimal rating) {
+        this.rating = rating;
+    }
+
+    public String getPosterUrl() {
+        return posterUrl;
+    }
+
+    public void setPosterUrl(String posterUrl) {
+        this.posterUrl = posterUrl;
+    }
+}

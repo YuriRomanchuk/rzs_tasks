@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: amazonua-pz23
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/amazonua_pz23}
+    username: ${SPRING_DATASOURCE_USERNAME:amazonua}
+    password: ${SPRING_DATASOURCE_PASSWORD:amazonua}
+    driver-class-name: org.postgresql.Driver
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+server:
+  port: 8080

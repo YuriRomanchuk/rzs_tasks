@@ -1,0 +1,207 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-seed-movies
+      author: student
+      changes:
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 1}
+              - column: {name: title, value: "Інцепція"}
+              - column: {name: director, value: "Крістофер Нолан"}
+              - column: {name: year, valueNumeric: 2010}
+              - column: {name: genre, value: "Фантастика"}
+              - column: {name: rating, valueNumeric: 8.80}
+              - column: {name: poster_url, value: "/posters/inception.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 2}
+              - column: {name: title, value: "Крестний батько"}
+              - column: {name: director, value: "Френсіс Форд Коппола"}
+              - column: {name: year, valueNumeric: 1972}
+              - column: {name: genre, value: "Драма"}
+              - column: {name: rating, valueNumeric: 9.20}
+              - column: {name: poster_url, value: "/posters/godfather.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 3}
+              - column: {name: title, value: "Темний лицар"}
+              - column: {name: director, value: "Крістофер Нолан"}
+              - column: {name: year, valueNumeric: 2008}
+              - column: {name: genre, value: "Бойовик"}
+              - column: {name: rating, valueNumeric: 9.00}
+              - column: {name: poster_url, value: "/posters/dark-knight.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 4}
+              - column: {name: title, value: "Кримінальне чтиво"}
+              - column: {name: director, value: "Квентін Тарантіно"}
+              - column: {name: year, valueNumeric: 1994}
+              - column: {name: genre, value: "Кримінал"}
+              - column: {name: rating, valueNumeric: 8.90}
+              - column: {name: poster_url, value: "/posters/pulp-fiction.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 5}
+              - column: {name: title, value: "Інтерстеллар"}
+              - column: {name: director, value: "Крістофер Нолан"}
+              - column: {name: year, valueNumeric: 2014}
+              - column: {name: genre, value: "Фантастика"}
+              - column: {name: rating, valueNumeric: 8.60}
+              - column: {name: poster_url, value: "/posters/interstellar.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 6}
+              - column: {name: title, value: "Матриця"}
+              - column: {name: director, value: "Лана Вачовскі"}
+              - column: {name: year, valueNumeric: 1999}
+              - column: {name: genre, value: "Фантастика"}
+              - column: {name: rating, valueNumeric: 8.70}
+              - column: {name: poster_url, value: "/posters/matrix.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 7}
+              - column: {name: title, value: "Форрест Ґамп"}
+              - column: {name: director, value: "Роберт Земекіс"}
+              - column: {name: year, valueNumeric: 1994}
+              - column: {name: genre, value: "Драма"}
+              - column: {name: rating, valueNumeric: 8.80}
+              - column: {name: poster_url, value: "/posters/forrest-gump.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 8}
+              - column: {name: title, value: "Втеча з Шоушенка"}
+              - column: {name: director, value: "Френк Дарабонт"}
+              - column: {name: year, valueNumeric: 1994}
+              - column: {name: genre, value: "Драма"}
+              - column: {name: rating, valueNumeric: 9.30}
+              - column: {name: poster_url, value: "/posters/shawshank.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 9}
+              - column: {name: title, value: "Назад у майбутнє"}
+              - column: {name: director, value: "Роберт Земекіс"}
+              - column: {name: year, valueNumeric: 1985}
+              - column: {name: genre, value: "Фантастика"}
+              - column: {name: rating, valueNumeric: 8.50}
+              - column: {name: poster_url, value: "/posters/back-to-future.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 10}
+              - column: {name: title, value: "Бійцівський клуб"}
+              - column: {name: director, value: "Девід Фінчер"}
+              - column: {name: year, valueNumeric: 1999}
+              - column: {name: genre, value: "Драма"}
+              - column: {name: rating, valueNumeric: 8.80}
+              - column: {name: poster_url, value: "/posters/fight-club.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 11}
+              - column: {name: title, value: "Джанго звільнений"}
+              - column: {name: director, value: "Квентін Тарантіно"}
+              - column: {name: year, valueNumeric: 2012}
+              - column: {name: genre, value: "Кримінал"}
+              - column: {name: rating, valueNumeric: 8.40}
+              - column: {name: poster_url, value: "/posters/django.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 12}
+              - column: {name: title, value: "Початок"}
+              - column: {name: director, value: "Крістофер Нолан"}
+              - column: {name: year, valueNumeric: 2000}
+              - column: {name: genre, value: "Бойовик"}
+              - column: {name: rating, valueNumeric: 8.10}
+              - column: {name: poster_url, value: "/posters/memento.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 13}
+              - column: {name: title, value: "Гладіатор"}
+              - column: {name: director, value: "Рідлі Скотт"}
+              - column: {name: year, valueNumeric: 2000}
+              - column: {name: genre, value: "Бойовик"}
+              - column: {name: rating, valueNumeric: 8.50}
+              - column: {name: poster_url, value: "/posters/gladiator.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 14}
+              - column: {name: title, value: "Аватар"}
+              - column: {name: director, value: "Джеймс Кемерон"}
+              - column: {name: year, valueNumeric: 2009}
+              - column: {name: genre, value: "Фантастика"}
+              - column: {name: rating, valueNumeric: 7.90}
+              - column: {name: poster_url, value: "/posters/avatar.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 15}
+              - column: {name: title, value: "Титанік"}
+              - column: {name: director, value: "Джеймс Кемерон"}
+              - column: {name: year, valueNumeric: 1997}
+              - column: {name: genre, value: "Драма"}
+              - column: {name: rating, valueNumeric: 7.80}
+              - column: {name: poster_url, value: "/posters/titanic.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 16}
+              - column: {name: title, value: "Володар перснів"}
+              - column: {name: director, value: "Пітер Джексон"}
+              - column: {name: year, valueNumeric: 2001}
+              - column: {name: genre, value: "Фантастика"}
+              - column: {name: rating, valueNumeric: 8.90}
+              - column: {name: poster_url, value: "/posters/lord-of-the-rings.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 17}
+              - column: {name: title, value: "Зелена миля"}
+              - column: {name: director, value: "Френк Дарабонт"}
+              - column: {name: year, valueNumeric: 1999}
+              - column: {name: genre, value: "Драма"}
+              - column: {name: rating, valueNumeric: 8.60}
+              - column: {name: poster_url, value: "/posters/green-mile.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 18}
+              - column: {name: title, value: "Паразити"}
+              - column: {name: director, value: "Пон Джун Хо"}
+              - column: {name: year, valueNumeric: 2019}
+              - column: {name: genre, value: "Драма"}
+              - column: {name: rating, valueNumeric: 8.50}
+              - column: {name: poster_url, value: "/posters/parasite.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 19}
+              - column: {name: title, value: "Джокер"}
+              - column: {name: director, value: "Тодд Філліпс"}
+              - column: {name: year, valueNumeric: 2019}
+              - column: {name: genre, value: "Кримінал"}
+              - column: {name: rating, valueNumeric: 8.40}
+              - column: {name: poster_url, value: "/posters/joker.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 20}
+              - column: {name: title, value: "Гранд Будапешт"}
+              - column: {name: director, value: "Вес Андерсон"}
+              - column: {name: year, valueNumeric: 2014}
+              - column: {name: genre, value: "Комедія"}
+              - column: {name: rating, valueNumeric: 8.10}
+              - column: {name: poster_url, value: "/posters/grand-budapest.jpg"}
+        - sql:
+            sql: "ALTER TABLE movies ALTER COLUMN id RESTART WITH 21"

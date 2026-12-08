@@ -1,0 +1,37 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-seed-more-movies
+      author: student
+      changes:
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 21}
+              - column: {name: title, value: "Дюна"}
+              - column: {name: director, value: "Дені Вільнев"}
+              - column: {name: year, valueNumeric: 2021}
+              - column: {name: genre, value: "Фантастика"}
+              - column: {name: rating, valueNumeric: 8.00}
+              - column: {name: poster_url, value: "/posters/dune.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 22}
+              - column: {name: title, value: "Оппенгеймер"}
+              - column: {name: director, value: "Крістофер Нолан"}
+              - column: {name: year, valueNumeric: 2023}
+              - column: {name: genre, value: "Драма"}
+              - column: {name: rating, valueNumeric: 8.30}
+              - column: {name: poster_url, value: "/posters/oppenheimer.jpg"}
+        - insert:
+            tableName: movies
+            columns:
+              - column: {name: id, valueNumeric: 23}
+              - column: {name: title, value: "Барбі"}
+              - column: {name: director, value: "Ґрета Ґервіґ"}
+              - column: {name: year, valueNumeric: 2023}
+              - column: {name: genre, value: "Комедія"}
+              - column: {name: rating, valueNumeric: 6.80}
+              - column: {name: poster_url, value: "/posters/barbie.jpg"}
+        - sql:
+            sql: "ALTER TABLE movies ALTER COLUMN id RESTART WITH 24"

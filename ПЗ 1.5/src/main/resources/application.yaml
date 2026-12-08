@@ -1,0 +1,6 @@
+spring:
+  application:
+    name: amazonua-pz15
+
+server:
+  port: 8080
